@@ -13,7 +13,7 @@ export default function Notes() {
     const query = searchParams.get('q')
     const [version, setVersion] = useState(0);
     const {search, pathname} = useLocation();
-    const detailOpen = pathname !== '/notes';
+    const detailOpen = pathname.replace(/\/+$/, '') !== '/notes';
 
     const refresh = useCallback(() => {
         setVersion(v => v + 1);

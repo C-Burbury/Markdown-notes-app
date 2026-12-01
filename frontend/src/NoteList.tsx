@@ -59,6 +59,7 @@ export default function NoteList({version}: {version: number}) {
             {tag && (
                 <p className="filter-bar"><span>Filtered by: <strong>{tag}</strong></span> <Link to="/notes" className="clear-filter" aria-label="Clear tag filter">Clear</Link></p>
             )}
+            {error && <p className="error" role="alert">{error}</p>}
             <ul>
                 {items.map(note => (
                     <li key={note.id}>
@@ -66,7 +67,6 @@ export default function NoteList({version}: {version: number}) {
                     </li>
                 ))}
             </ul>
-            {error && <p>{error}</p>}
             {cursor && <button className="primary load-more" onClick={() => load(cursor)} disabled={loadingMore}>Load more</button>}
         </div>
     );

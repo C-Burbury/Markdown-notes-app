@@ -82,6 +82,7 @@ export default function SearchScreen({version}: {version: number}) {
 
     return (
         <>
+            {error && <p className="error" role="alert">{error}</p>}
             <ul>
                 {items.map(r => (
                     <li key={r.id}>

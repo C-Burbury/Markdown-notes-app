@@ -109,12 +109,12 @@ export default function NoteDetail() {
                 <button onClick={() => navigate({pathname: `/notes/${id}/edit`, search})}>Edit</button>
                 <button disabled={deleting} onClick={deleteHandler} className="danger">Delete</button>
             </div>
-            {deleteError && <p>{deleteError}</p>}
+            {deleteError && <p className="error"> {deleteError}</p>}
             <ul className="tags">
                 {tags.map(tag => (
                     <li key={tag.id}>
                         <Link to={{pathname: '/notes', search: createSearchParams({tag: tag.name}).toString()}}>{tag.name}</Link>
-                        {' '}<button onClick={() => detachTag(tag.id)}>x</button>
+                        {' '}<button aria-label={`Remove tag ${tag.name}`} onClick={() => detachTag(tag.id)}>x</button>
                     </li>
                 ))}
             </ul>

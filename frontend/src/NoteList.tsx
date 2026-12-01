@@ -52,13 +52,13 @@ export default function NoteList({version}: {version: number}) {
 
     if (items.length === 0)
         return tag
-            ? <p>No notes tagged <strong>{tag}</strong>. <Link to="/notes">Clear</Link></p>
+            ? <p className="filter-bar">No notes tagged <strong>{tag}</strong>. <Link to="/notes" className="clear-filter" aria-label="Clear tag filter">Clear</Link></p>
             : <p>No notes yet.</p>;
 
     return (
         <div>
             {tag && (
-                <p>Filtered by: <strong>{tag}</strong> <Link to="/notes">Clear</Link></p>
+                <p className="filter-bar">Filtered by: <strong>{tag}</strong> <Link to="/notes" className="clear-filter" aria-label="Clear tag filter">Clear</Link></p>
             )}
             <ul>
                 {items.map(note => (

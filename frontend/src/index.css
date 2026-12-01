@@ -163,7 +163,7 @@ h2[tabindex="-1"]:focus:not(:focus-visible) {
   outline: none;
 }
 
-.workspace nav a {
+.workspace nav li > a {
   display: flex;
   flex-direction: column;
   padding: 0.75rem 1rem;
@@ -179,18 +179,18 @@ h2[tabindex="-1"]:focus:not(:focus-visible) {
   color: var(--muted);
 }
 
-.workspace nav a:hover {
+.workspace nav li > a:hover {
   background: var(--surface-hover);
   border-color: var(--fg);
 }
 
-.workspace nav a.active {
+.workspace nav li > a.active {
   background: var(--fg);
   color: #fff;
   border-color: var(--fg);
 }
 
-.workspace nav a.active time {
+.workspace nav li > a.active time {
   color: #fff;
 }
 
@@ -273,7 +273,7 @@ h2[tabindex="-1"]:focus:not(:focus-visible) {
 }
 
 .app a {
-  color: var(--acent-text);
+  color: var(--accent-text);
 }
 
 .app :focus-visible {
@@ -364,4 +364,26 @@ h2[tabindex="-1"]:focus:not(:focus-visible) {
 .app button.primary:hover {
   background: #536649;
   border-color: #536649;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.filter-bar strong {
+  color: var(--text);
+}
+
+.clear-filter {
+  color: var(--accent-text);
+  font-weight: 600;
 }

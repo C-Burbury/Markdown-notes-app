@@ -29,7 +29,6 @@ export default function SearchScreen({version}: {version: number}) {
     qRef.current = q;
 
     useEffect(() => {
-        setItems([]);
         setCursor(null);
         setError(null);
         setLoading(false);
@@ -77,8 +76,8 @@ export default function SearchScreen({version}: {version: number}) {
     }
 
     if (!q) return <p>Enter a search.</p>;
-    if (loading) return <p>Loading...</p>;
-    if (error) return <p>{error}</p>;
+    if (loading && items.length === 0) return <p>Loading...</p>;
+    if (error && items.length === 0) return <p>{error}</p>;
     if (items.length === 0) return <p>No results.</p>;
 
     return (

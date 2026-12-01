@@ -38,7 +38,6 @@ export default function NoteList({version}: {version: number}) {
     }
 
     useEffect(() => {
-        setItems([]);
         setCursor(null);
         setLoadingMore(false);
         load();

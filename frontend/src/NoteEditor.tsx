@@ -1,5 +1,6 @@
 import {useState, useEffect} from 'react'
-import {useNavigate} from 'react-router-dom'
+import type {SubmitEvent} from 'react'
+import {useNavigate, useLocation, useOutletContext} from 'react-router-dom'
 import {apiFetch, describeError} from './api'
 import type {NoteOut} from './types'
 import {useParams} from 'react-router-dom'
@@ -13,8 +14,9 @@ export default function NoteEditor() {
     const [originalTitle, setOriginalTitle] = useState("");
     const [originalBody, setOriginalBody] = useState("");
     const navigate = useNavigate();
-
+    const {search} = useLocation();
     const {id} = useParams();
+    const {refresh} = useOutletContext<{refresh: () => void}>();
     const isEdit = Boolean(id);
     const [loading, setLoading] = useState(isEdit);
 
@@ -26,7 +28,8 @@ export default function NoteEditor() {
             .finally(() => setLoading(false));
     }, [id, isEdit]);
 
-    async function submitHandler() {
+    async function submitHandler(e: SubmitEvent) {
+        e.preventDefault();
         if (submitting) return;
         if (!title.trim()) {setError("Title required"); return; }
         setError(null);
@@ -37,20 +40,22 @@ export default function NoteEditor() {
                 if (title !== originalTitle) edits.title = title;
                 if (body !== originalBody) edits.body = body;
                 if (Object.keys(edits).length === 0) {
-                    navigate(`/notes/${id}`); 
+                    navigate({pathname: `/notes/${id}`, search}); 
                     return;
                 }
                 const note = await apiFetch<NoteOut>(`/notes/${id}`, {
                     method: 'PATCH',
                     body: JSON.stringify({...edits})
                 });
-                navigate(`/notes/${note.id}`);
+                refresh();
+                navigate({pathname: `/notes/${note.id}`, search});
             } else {
                 const note = await apiFetch<NoteOut>('/notes/', {
                     method: 'POST',
                     body: JSON.stringify({title, body})
                 });
-                navigate(`/notes/${note.id}`);
+                refresh();
+                navigate({pathname: `/notes/${note.id}`, search});
             }
             
         } catch (err) {
@@ -69,16 +74,17 @@ export default function NoteEditor() {
         return <p>{loadError}</p>
 
     return (
-        <div>
+        <form className="editor" onSubmit={submitHandler}>
+            <h2>{isEdit ? "Edit note" : "New note"}</h2>
             <div>
-                <input value={title} onChange={e => setTitle(e.target.value)} placeholder="Title"/>
+                <input value={title} onChange={e => setTitle(e.target.value)} placeholder="Title" aria-label="Title"/>
             </div>
             <div>
-                <textarea value={body} onChange={e => setBody(e.target.value)} placeholder="Body (markdown)"/>
+                <textarea value={body} onChange={e => setBody(e.target.value)} placeholder="Body (markdown)" aria-label="Body"/>
             </div>
             <div>
-            <button onClick={submitHandler} disabled={submitting}>Save</button>
-            </div>{error && <p>{error}</p>}
-        </div>
+            <button className="primary" type="submit" disabled={submitting}>Save</button>
+            </div>{error && <p className="error">{error}</p>}
+        </form>
     );
 }

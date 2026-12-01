@@ -1,5 +1,5 @@
 import {useEffect, useState, useRef} from 'react'
-import {Link, useSearchParams} from 'react-router-dom'
+import {useSearchParams, NavLink, useLocation} from 'react-router-dom'
 import {apiFetch, describeError} from './api'
 import type {SearchListOut} from './types'
 
@@ -14,7 +14,7 @@ function Headline({text}: {text: string}) {
     )
 }
 
-export default function SearchScreen() {
+export default function SearchScreen({version}: {version: number}) {
     const [params] = useSearchParams();
     const q = params.get('q')
 
@@ -24,11 +24,11 @@ export default function SearchScreen() {
     const [error, setError] = useState<string | null>(null);
     const [loadingMore, setLoadingMore] = useState(false);
     const [loadMoreError, setLoadMoreError] = useState<string | null>(null);
+    const {search} = useLocation();
     const qRef = useRef(q);
     qRef.current = q;
 
     useEffect(() => {
-        setItems([]);
         setCursor(null);
         setError(null);
         setLoading(false);
@@ -55,7 +55,7 @@ export default function SearchScreen() {
 
         load();
         return () => {ignore = true};
-    }, [q]);
+    }, [q, version]);
 
     async function loadMore() {
         if (!cursor || loadingMore) return;
@@ -76,22 +76,25 @@ export default function SearchScreen() {
     }
 
     if (!q) return <p>Enter a search.</p>;
-    if (loading) return <p>Loading...</p>;
-    if (error) return <p>{error}</p>;
+    if (loading && items.length === 0) return <p>Loading...</p>;
+    if (error && items.length === 0) return <p>{error}</p>;
     if (items.length === 0) return <p>No results.</p>;
 
     return (
         <>
+            {error && <p className="error" role="alert">{error}</p>}
             <ul>
                 {items.map(r => (
                     <li key={r.id}>
-                        <Link to={`/notes/${r.id}`}>{r.title}</Link>
-                        <p><Headline text={r.headline}/></p>
+                        <NavLink to={{pathname: `/notes/${r.id}`, search}}>{r.title}
+                            <span><Headline text={r.headline}/></span>
+                        </NavLink>
+                        
                     </li>
                 ))}
             </ul>
             {loadMoreError && <p>{loadMoreError}</p>}
-            {cursor && <button onClick={loadMore} disabled={loadingMore}>Load more</button>}
+            {cursor && <button className="primary load-more" onClick={loadMore} disabled={loadingMore}>Load more</button>}
         </>
     )
 }

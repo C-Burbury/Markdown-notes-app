@@ -102,28 +102,32 @@ export default function NoteDetail() {
         return <p>Loading...</p>;
 
     return (
-        <div>
-            <h2 ref={headingRef} tabIndex={-1}>{note.title}</h2>
-            <ReactMarkdown>{note.body}</ReactMarkdown>
-            <div className="actions">
-                <button onClick={() => navigate({pathname: `/notes/${id}/edit`, search})}>Edit</button>
-                <button disabled={deleting} onClick={deleteHandler} className="danger">Delete</button>
-            </div>
-            {deleteError && <p className="error"> {deleteError}</p>}
-            <ul className="tags">
-                {tags.map(tag => (
-                    <li key={tag.id}>
-                        <Link to={{pathname: '/notes', search: createSearchParams({tag: tag.name}).toString()}}>{tag.name}</Link>
-                        {' '}<button aria-label={`Remove tag ${tag.name}`} onClick={() => detachTag(tag.id)}>x</button>
-                    </li>
-                ))}
-            </ul>
-            <form onSubmit={tagHandler} className="tag-form">
-                <input value={newTagName} onChange={e => setNewTagName(e.target.value)} placeholder="New tag"/>
-                <button type="submit" disabled={addingTag}>Add tag</button>
-            </form>
-            {tagsError && <p className="error">{tagsError}</p>}
-
+        <div className="note-detail">
+            <article className="note-content">
+                <h2 ref={headingRef} tabIndex={-1}>{note.title}</h2>
+                <ReactMarkdown>{note.body}</ReactMarkdown>
+            </article>
+            <aside className="note-sidebar" aria-label="Note actions">
+                <div className="actions">
+                    <button onClick={() => navigate({pathname: `/notes/${id}/edit`, search})}>Edit</button>
+                    <button disabled={deleting} onClick={deleteHandler} className="danger">Delete</button>
+                </div>
+                {deleteError && <p className="error"> {deleteError}</p>}
+                <h3>Tags</h3>
+                <ul className="tags">
+                    {tags.map(tag => (
+                        <li key={tag.id}>
+                            <Link to={{pathname: '/notes', search: createSearchParams({tag: tag.name}).toString()}}>{tag.name}</Link>
+                            {' '}<button aria-label={`Remove tag ${tag.name}`} onClick={() => detachTag(tag.id)}>x</button>
+                        </li>
+                    ))}
+                </ul>
+                <form onSubmit={tagHandler} className="tag-form">
+                    <input value={newTagName} onChange={e => setNewTagName(e.target.value)} placeholder="New tag"/>
+                    <button type="submit" disabled={addingTag}>Add tag</button>
+                </form>
+                {tagsError && <p className="error">{tagsError}</p>}
+            </aside>
         </div>
     );
 }
